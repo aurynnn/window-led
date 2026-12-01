@@ -17,9 +17,16 @@ Tested on Plasma / KWin 6.8. The plugin is built for one exact KWin version, so
 
 ## Install (system-wide, recommended)
 
-Dependencies: cmake, extra-cmake-modules, Qt 6, KF6 (Config, CoreAddons, KCMUtils),
-and KWin's development headers. Debian/Ubuntu: `kwin-dev`. Fedora: `kwin-devel`.
-Arch: these come with the `kwin` package.
+Build dependencies:
+
+| distro | command |
+|---|---|
+| Arch / CachyOS / Manjaro | `sudo pacman -S --needed cmake extra-cmake-modules vulkan-headers` |
+| Fedora | `sudo dnf install cmake extra-cmake-modules kwin-devel kf6-kcmutils-devel vulkan-headers` |
+| Debian / Ubuntu | `sudo apt install cmake extra-cmake-modules kwin-dev libkf6kcmutils-dev libvulkan-dev` |
+
+Vulkan headers are needed because KWin's own CMake package asks for them. This
+effect doesn't use Vulkan.
 
 ```sh
 git clone https://github.com/aurynnn/window-led.git
