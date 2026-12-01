@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = kwin
+
+[Action]
+Description = Rebuilding LED window borders KWin effect...
+When = PostTransaction
+Exec = /path/to/window-led/auto-rebuild.sh
